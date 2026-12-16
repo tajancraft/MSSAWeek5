@@ -40,10 +40,7 @@ Console.WriteLine($"Number of distinct ways to climb {n} steps: {ClimbStairs(n)}
 
 int ClimbStairs(int n)
 {
-    if (n <= 2)
-    {
-        return n;
-    }
+    
     // distict ways to climb to the top 
     // sum of n -1 and n - 2 for n > 2
     // n = 7
@@ -56,6 +53,8 @@ int ClimbStairs(int n)
     // 2 + 1 + 1 + 1 + 1 + 1
     // 1 + 1 + 1 + 2 + 2
     // 1 + 1 + 2 + 2 + 1
+    // 1 + 1 + 2 + 1 + 2
+    // 1 + 2 + 1 + 1 + 2
     // 1 + 2 + 2 + 1 + 1
     // 2 + 2 + 1 + 1 + 1
     // 1 + 2 + 2 + 2
@@ -63,6 +62,16 @@ int ClimbStairs(int n)
     // 2 + 2 + 1 + 2
     // 2 + 2 + 2 + 1
 
-    return (n - 1) + (n - 2);
+    int prev1 = 1; 
+    int prev2 = 1; 
+
+    for (int i = 2; i <= n; i++)
+    {
+        int current = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = current;
+    }
+
+    return prev1;
     
 }
